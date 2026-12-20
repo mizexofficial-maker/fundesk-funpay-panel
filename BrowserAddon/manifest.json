@@ -1,0 +1,14 @@
+{
+ "manifest_version":3,
+ "name":"FunDesk • Подключение FunPay",
+ "description":"Связывает локальную панель FunDesk с текущим профилем FunPay в этом браузере.",
+ "version":"2.0.0",
+ "permissions":["alarms","storage"],
+ "host_permissions":["http://127.0.0.1/*","https://funpay.com/*"],
+ "background":{"service_worker":"worker.js"},
+ "action":{"default_title":"Открыть локальный FunDesk"},
+ "content_scripts":[
+  {"matches":["http://127.0.0.1/*"],"js":["wake.js"],"run_at":"document_start"},
+  {"matches":["https://funpay.com/","https://funpay.com/lots/offerEdit*","https://funpay.com/chips/*/trade*"],"js":["editor.js","market.js"],"run_at":"document_idle"}
+ ]
+}
