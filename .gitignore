@@ -1,0 +1,7 @@
+BrowserAddon/pair.js
+web/intro.mp3
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.part
